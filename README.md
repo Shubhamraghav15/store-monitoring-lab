@@ -2,7 +2,11 @@
 
 A small pretend store, watched with Prometheus and Grafana. You can break checkout on purpose and practise finding the problem.
 
-The store, the setup files and the automatic check were written with an AI coding tool. The dashboard, the alert and the incident notes are done by hand.
+The store, the setup files and the automatic check were written with an AI coding tool. The dashboard and the alert were built by hand, and the tests were run by hand.
+
+![The Store health dashboard during a failed checkout test](screenshots/failed-checkout.png)
+
+See the [test results](test-results.md). The finished dashboard is in [dashboard.json](dashboard.json).
 
 ## 1. Start it
 
@@ -71,7 +75,7 @@ For each one, write down which graph changed first, how long the alert took, wha
 
 ## 7. Save your work
 
-Deleting the codespace deletes the dashboard. Export the dashboard as JSON from Grafana and save it here as `dashboard.json`. Add your screenshots, and write `incident-notes.md` with these headings: What happened, Effect on customers, Timeline, Cause, What went well, What to improve.
+Deleting the codespace deletes the dashboard. Export the dashboard as JSON from Grafana and save it over `dashboard.json`. Add your screenshots, and write `incident-notes.md` with these headings: What happened, Effect on customers, Timeline, Cause, What went well, What to improve.
 
 ## 8. Stop it
 

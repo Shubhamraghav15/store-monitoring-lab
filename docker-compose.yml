@@ -1,0 +1,48 @@
+services:
+  shop:
+    image: node:24-alpine
+    working_dir: /app
+    command: node shop.mjs
+    init: true
+    environment:
+      HOST: 0.0.0.0
+    volumes:
+      - ./shop.mjs:/app/shop.mjs:ro
+    ports:
+      - "127.0.0.1:4000:4000"
+
+  traffic:
+    image: node:24-alpine
+    working_dir: /app
+    command: node traffic.mjs
+    init: true
+    environment:
+      STORE_URL: http://shop:4000
+    volumes:
+      - ./traffic.mjs:/app/traffic.mjs:ro
+    depends_on:
+      - shop
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      # Lets you sign in through the Codespaces web address.
+      GF_SECURITY_CSRF_TRUSTED_ORIGINS: ${CODESPACE_NAME:-localhost}-3000.app.github.dev
+      GF_LIVE_ALLOWED_ORIGINS: https://${CODESPACE_NAME:-localhost}-3000.app.github.dev,http://localhost:3000
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  prometheus-data:
+  grafana-data:
